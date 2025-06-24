@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page</title>
+  <style>
+    * {
+      margin: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-image: url('background-image.jpeg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .glass-container {
+      width: 320px;
+      height: 360px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 30px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-box {
+      text-align: center;
+    }
+
+    h2 {
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input {
+      padding: 10px 15px;
+      margin-top: 20px;
+      border: 1px solid #fff;
+      border-radius: 10px;
+      background: transparent;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    input::placeholder {
+      color: #eee;
+    }
+
+    input:focus {
+      outline: none;
+    }
+
+    .options {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      color: white;
+      margin-top: 15px;
+    }
+
+    .options input {
+      margin-right: 5px;
+    }
+
+    button {
+      background: #fff;
+      color: black;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: transparent;
+      color: white;
+      outline: 1px solid #fff;
+    }
+
+    #loginStatus {
+      color: salmon;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-container">
+    <div class="login-box">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="text" id="username" name="username" required placeholder="Username" />
+        <input type="password" id="password" name="password" required placeholder="Password" />
+
+        <button type="submit">Login</button>
+        <p id="loginStatus"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const status = document.getElementById('loginStatus');
+
+      const validUsers = {
+        ayush: '7900',
+        harsh: '1234',
+        admin: 'admin123'
+      };
+
+      if (validUsers[user] && validUsers[user] === pass) {
+        localStorage.setItem('loggedIn', 'true');
+        status.style.color = 'lightgreen';
+        status.textContent = '✅ Login successful!';
+        setTimeout(() => {
+          window.location.href = 'in.html';
+        }, 1000);
+      } else {
+        status.style.color = 'salmon';
+        status.textContent = '❌ Invalid username or password';
+      }
+    });
+  </script>
+</body>
+</html>

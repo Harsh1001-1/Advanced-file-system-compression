@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web File System</title>
+    <link rel="stylesheet" href="st.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 style="color: rgb(239, 170, 79); font-size: 40px;">Advanced File System <button onclick="logout()" style="float: right; background-color: red;">Logout</button></h1>
+            
+            <div class="path-bar">
+                Current Path: <input type="text" id="currentPathInput" readonly>
+                <input type="text" id="pathInput" placeholder="Navigate or create (e.g. /foo or bar.txt)">
+                <button id="goBtn" title="Navigate to entered path">Go</button>
+                <button id="upBtn" title="Go to parent directory">Up</button>
+                <button id="homeBtn" title="Go to root directory">Home</button>
+            </div>
+            
+
+        </header>
+
+        <main>
+            <div class="file-browser-container">
+                <h2 style="color: rgb(239, 170, 79);">File Browser</h2>
+                <div class="file-ops">
+                    <button id="newFileBtn">New File</button>
+                    <button id="newDirBtn">New Dir</button>
+                    <button id="deleteBtn" class="danger-btn">Delete Sel.</button>
+                    <label for="importFile" class="file-input-label">Import File:</label>
+                    <input type="file" id="importFile">
+                    <button id="exportBtn">Export Sel.</button>
+                </div>
+                <ul id="fileList">
+                </ul>
+                 <div class="fs-ops">
+                    <button id="saveFsBtn">Save FS State</button>
+                    <label for="loadFsFile" class="file-input-label">Load FS State:</label>
+                    <input type="file" id="loadFsFile" accept=".fs">
+                </div>
+            </div>
+
+            <div class="content-viewer-container">
+                <h2 style="color: rgb(239, 170, 79);">Content Viewer <span id="currentOpenFileName"></span></h2>
+                <div class="tabs">
+                    <button class="tab-link active" data-tab="textView">Text</button>
+                    <button class="tab-link" data-tab="hexView">Hex</button>
+                    <button class="tab-link" data-tab="infoView">Info</button>
+                </div>
+                <div id="textView" class="tab-content active">
+                    <textarea id="textContentArea" placeholder="File content will appear here..."></textarea>
+                </div>
+                <div id="hexView" class="tab-content active">
+                    <pre id="hexContentArea">[Hex view]</pre>
+                </div>
+                <div id="infoView" class="tab-content">
+                    <pre id="infoContentArea">[File info]</pre>
+                </div>
+                <div class="content-ops">
+                    <button id="saveContentBtn">Save Content</button>
+                    <select id="compressionSelect" title="Compression for saving or applying">
+                        <option value="none" style="color: white; background-color: rgba(0, 0, 0, 0.5);">None</option>
+                        <option value="auto" style="color: white; background-color: rgba(0, 0, 0, 0.5);">Auto</option>
+                        <option value="huffman" style="color: white; background-color: rgba(0, 0, 0, 0.5);">Huffman</option>
+                        <option value="lz4" style="color: white; background-color: rgba(0, 0, 0, 0.5);">LZ4</option>
+                    </select>
+                    <button id="compressBtn" title="Compress current open file using selected method">Apply Compression</button>
+                    <button id="decompressBtn" title="Decompress current open file">Decompress</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p id="statusBar">Ready</p>
+        </footer>
+    </div>
+    <script src="sc.js"></script>
+
+</body>
+</html>

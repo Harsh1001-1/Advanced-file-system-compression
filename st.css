@@ -1,0 +1,272 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.5), 
+        rgba(0, 0, 0, 0.5)
+    ), url('background-image.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    line-height: 1.6;
+}
+
+
+.container {
+    max-width: 1300px;
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.25); 
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+header {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+}
+
+header h1 {
+    margin-top: 0;
+    color: #fff;
+    text-align: center;
+}
+
+.path-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.path-bar input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex-grow: 1;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+.path-bar input::placeholder {
+   color: white;
+    opacity: 1; 
+ }
+  .tab-content textarea::placeholder {
+   color: white;
+    opacity: 1; 
+ }
+#currentPathInput {
+    font-weight: bold;
+}
+
+main {
+    display: flex;
+    gap: 25px;
+}
+.file-icon-mp3 {
+    color: #ea7323; /* Choose any color you want */
+}
+.file-browser-container {
+    flex: 1;
+    min-width: 300px;
+}
+.content-viewer-container {
+    flex: 2;
+    min-width: 400px;
+}
+
+h2 {
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+#currentOpenFileName {
+    font-size: 0.8em;
+    color: #ccc;
+    font-weight: normal;
+}
+
+#fileList {
+    list-style-type: none;
+    padding: 0;
+    max-height: 450px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+#fileList li {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-size: 0.95em;
+    color: #fff;
+}
+#fileList li:last-child {
+    border-bottom: none;
+}
+
+#fileList li:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#fileList li.selected {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+}
+
+#fileList .file-icon::before { content: '📄'; margin-right: 8px; color: #3498db; }
+#fileList .dir-icon::before { content: '📁'; margin-right: 8px; color: #f39c12; }
+.file-details {
+    font-size: 0.8em;
+    color: #bbb;
+    margin-left: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-left: 10px;
+}
+
+textarea, pre {
+    width: calc(100% - 22px);
+    min-height: 300px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+#hexContentArea, #infoContentArea {
+    white-space: pre;
+}
+
+.tabs {
+    margin-bottom: -1px;
+}
+.tabs button {
+    padding: 10px 15px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    margin-right: 2px;
+    color: #fff;
+}
+
+.tabs button.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-bottom-color: transparent;
+    font-weight: bold;
+}
+
+.tab-content {
+    display: none;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0 4px 4px 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+.tab-content.active {
+    display: block;
+}
+
+.file-ops, .content-ops, .fs-ops {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+
+button, select {
+    padding: 8px 15px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: background-color 0.2s ease;
+}
+button:hover, select:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+button:active {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.danger-btn {
+    background-color: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+}
+.danger-btn:hover {
+    background-color: #c0392b;
+}
+
+input[type="file"] {
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 4px;
+}
+.file-input-label {
+    font-size: 0.9em;
+}
+
+footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+#statusBar {
+    min-height: 1.2em;
+}
+
+#fileList .file-icon-pdf::before { content: '📕'; margin-right: 8px; color: #e74c3c; }
+#fileList .file-icon-doc::before { content: '📘'; margin-right: 8px; color: #2980b9; }
+#fileList .file-icon-mp3::before { content: '🎵'; margin-right: 8px; color: #8e44ad; }
+#fileList .file-icon-txt::before { content: '📄'; margin-right: 8px; color: #16a085; }
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+form button[type="submit"] {
+    width: 100%;
+    background-color: #3498db;
+    color: white;
+    border: none;
+}
+form button[type="submit"]:hover {
+    background-color: #2980b9;
+}
